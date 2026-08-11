@@ -17,3 +17,12 @@ services:
     depends_on:
       - app
     restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: devops-observability-grafana
+    ports:
+      - "3001:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped
